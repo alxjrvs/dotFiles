@@ -16,8 +16,8 @@ sh -c "$(curl -fsLS get.chezmoi.io)" -- -b ~/.local/bin init --apply --use-built
 gh auth login --scopes workflow && chezmoi apply
 ```
 
-The first apply asks which Mac this is (personal or work), then for your password once, for
-Homebrew. A Mac set up before the question existed answers it with `chezmoi init`. Anything that needs `gh auth login` lands on the second. The `workflow` scope lets a push change
+The first apply asks for your password once, for Homebrew. Anything that needs `gh auth login`
+lands on the second. The `workflow` scope lets a push change
 `.github/workflows/`.
 
 Between the two commands:
@@ -99,8 +99,8 @@ home/.chezmoiscripts/   machine setup: Homebrew, mise, launchd agents, macOS def
                         Claude desktop app per extra account; on CachyOS, pacman, systemd units and Plasma
 home/.chezmoitemplates/ the declared keys of ~/.claude/settings.json
 home/dot_claude/        user-global Claude Code config and skills
-home/.chezmoi*          chezmoi's own files: config template (which Mac), data (who and which orgs), what each OS
-                        ignores and the remove list
+home/.chezmoi*          chezmoi's own files: config template (what verify skips), data (who and which orgs),
+                        what each OS ignores and the remove list
 ```
 
 ## Forking
