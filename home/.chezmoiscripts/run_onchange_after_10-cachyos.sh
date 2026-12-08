@@ -14,7 +14,7 @@ sudo -v
 say "packages"
 sudo pacman -S --needed --noconfirm \
   zsh git curl jq ripgrep fd fzf github-cli starship wl-clipboard xdg-utils unzip ttf-fira-code \
-  ghostty code obs-studio discord claude-desktop docker docker-buildx docker-compose \
+  ghostty obs-studio discord claude-desktop docker docker-buildx docker-compose \
   paru
 
 # What MAIA's ~/.local/bin commands call: LACT (gpu-mode), Ollama on ROCm and Steam
@@ -27,9 +27,12 @@ for pair in lact:lact ollama:ollama-rocm steam:steam kdialog:kdialog efibootmgr:
 done
 if ((${#missing[@]})); then sudo pacman -S --needed --noconfirm "${missing[@]}"; fi
 
-# The AUR's, built by paru, which asks before it builds anything new.
+# The AUR's, built by paru, which asks before it builds anything new. VS Code is Microsoft's build,
+# as the Brewfile's cask is: Arch's `code` is Code-OSS, which can't install Microsoft's extensions,
+# the Dev Containers one among them. The two conflict, so paru asks once to remove `code`.
 say "AUR packages"
-paru -S --needed 1password 1password-cli google-chrome slack-desktop google-cloud-cli ngrok
+paru -S --needed 1password 1password-cli google-chrome slack-desktop google-cloud-cli ngrok \
+  visual-studio-code-bin
 
 # Containers as OrbStack gives them on the Mac: the engine on demand, and docker without sudo. The
 # docker group is root on this machine by another name.
