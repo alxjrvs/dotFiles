@@ -2,7 +2,7 @@
 # CachyOS: the Brewfile's CLIs and apps from pacman, or the AUR where Arch has no package, zsh as
 # the login shell, and what Claude Code's sandbox and Claude desktop's Cowork need. Re-runs when
 # this script changes; installs, never upgrades (that is `paru -Syu`, by hand: `pacman -Syu` alone
-# skips the AUR packages below).
+# skips the AUR packages below; upkeep says when updates wait, with pacman-contrib's checkupdates).
 # Each step says what it does first.
 set -euo pipefail
 say() { printf 'cachyos: %s\n' "$*"; }
@@ -15,8 +15,8 @@ sudo -v
 say "packages"
 sudo pacman -S --needed --noconfirm \
   zsh git curl jq ripgrep fd fzf github-cli starship wl-clipboard xdg-utils unzip ttf-fira-code \
-  ghostty code obs-studio discord claude-desktop docker docker-buildx docker-compose \
-  bubblewrap socat paru
+  ghostty obs-studio discord claude-desktop docker docker-buildx docker-compose \
+  bubblewrap socat paru pacman-contrib
 
 # What Memnarch's ~/.local/bin commands call: LACT (gpu-mode), Ollama on ROCm and Steam
 # (memnarch-game-watch), kdialog (souls-launch), efibootmgr (reboot-to-windows). Each only when its
@@ -28,9 +28,12 @@ for pair in lact:lact ollama:ollama-rocm steam:steam kdialog:kdialog efibootmgr:
 done
 if ((${#missing[@]})); then sudo pacman -S --needed --noconfirm "${missing[@]}"; fi
 
-# The AUR's, built by paru, which asks before it builds anything new.
+# The AUR's, built by paru, which asks before it builds anything new. VS Code is Microsoft's build,
+# as the Brewfile's cask is: Arch's `code` is Code-OSS, which can't install Microsoft's extensions,
+# the Dev Containers one among them. The two conflict, so paru asks once to remove `code`.
 say "AUR packages"
-paru -S --needed 1password 1password-cli google-chrome slack-desktop google-cloud-cli ngrok
+paru -S --needed 1password 1password-cli google-chrome slack-desktop google-cloud-cli ngrok \
+  visual-studio-code-bin
 
 # Containers as OrbStack gives them on the Mac: the engine on demand, and docker without sudo. The
 # docker group is root on this machine by another name.

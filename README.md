@@ -60,7 +60,10 @@ gh auth login --scopes workflow && chezmoi apply
 The first apply asks for your password for pacman, and paru asks before it builds an AUR package.
 It makes zsh the login shell and adds you to `docker` and `kvm`, so log out and back in after it.
 Between the two commands, set up 1Password as on a Mac (Settings › Developer: the SSH agent and the
-CLI integration); its agent socket is `~/.1password/agent.sock`. Upkeep is a systemd user timer;
+CLI integration); its agent socket is `~/.1password/agent.sock`. Then open the `claude-agent`
+Environment in the app and connect a Local .env file at `~/.config/claude-agent/.env`, so Claude's
+`op` calls read as the agent service account, as on the personal Mac
+([ADR 0003](docs/adr/0003-claude-op-identity.md)). Upkeep is a systemd user timer;
 a failure is a notification pointing at `~/.local/state/upkeep.log`.
 
 To hack on this repo, clone it to `~/Code/dotFiles`; chezmoi keeps its own copy.
@@ -72,7 +75,7 @@ To hack on this repo, clone it to `~/Code/dotFiles`; chezmoi keeps its own copy.
 | change something | in a worktree: edit, `mise run lint`, `mise run apply-check`, commit, PR; an agent's `claude/` PR merges itself on green only if it stays on `agent-auto-merge.yml`'s allowlist |
 | a PR landed | nothing: the nightly upkeep applies a main whose `lint` is green. `chezmoi update` for it now, or when upkeep skipped it: a red main, a file edited by hand (it names them), or no network |
 | drift | `chezmoi verify` |
-| upgrade | nightly: `mise run upkeep` upgrades, then applies main; a failure is a notification pointing at `~/Library/Logs/upkeep.log` (CachyOS: `~/.local/state/upkeep.log`, and `paru -Syu` for packages: `pacman -Syu` skips the AUR's, 1Password, Chrome and Slack among them). Apps update themselves |
+| upgrade | nightly: `mise run upkeep` upgrades, then applies main; a failure is a notification pointing at `~/Library/Logs/upkeep.log` (CachyOS: `~/.local/state/upkeep.log`, and `paru -Syu` for packages, with a notification when updates wait: `pacman -Syu` skips the AUR's, 1Password, Chrome and Slack among them). Apps update themselves |
 | a pin | monthly: a Routine runs `/bump` ([`.claude/skills/bump`](.claude/skills/bump/SKILL.md)) |
 | add a work org | one entry in `home/.chezmoidata.toml` |
 | the repo settings | [`.github/gate.sh`](.github/gate.sh), run by the owner |

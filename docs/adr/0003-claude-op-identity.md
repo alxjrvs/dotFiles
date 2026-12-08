@@ -1,7 +1,7 @@
 # Claude's op calls read as the agent service account and write as the owner
 
 - Status: accepted
-- Date: 2026-11-17
+- Date: 2026-11-17; Memnarch added 2026-12-08
 
 ## Context and Problem Statement
 
@@ -44,7 +44,9 @@ Option 3, as `~/.claude/bin/op` implements it. In Claude's shells, on a machine 
 | Any call with `--account` | The owner |
 | `op read` | Nobody: `Bash(op read*)` is denied, and the shim gives it no owner retry |
 
-Without the mount (the work Mac, CachyOS) every call is the owner's, as before the shim.
+Without the mount (the work Mac) every call is the owner's, as before the shim. Memnarch, the
+CachyOS desktop, mounts it too: 1Password for Linux mounts an Environment as a local `.env` file,
+and the owner wants Memnarch 1:1 with the personal Mac.
 
 A value goes from its item to the program that consumes it through `op run` or `op inject`, never
 `op read`.
@@ -68,4 +70,4 @@ A value goes from its item to the program that consumes it through `op run` or `
 - `op` gains a stable exit code or machine-readable error for "no access".
 - A consumer turns up that can take a value only on stdout, which `op run` and `op inject` cannot
   serve.
-- Agents on the work Mac or CachyOS need unattended reads.
+- Agents on the work Mac need unattended reads.

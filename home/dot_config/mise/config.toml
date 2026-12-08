@@ -61,6 +61,19 @@ tasks=upkeep:mise
 for task in $tasks; do
   mise run "$task" || failed="$failed $task"
 done
+# So that `paru -Syu` is run when something waits, not when it is remembered. Counted, never
+# installed: an upgrade needs sudo, and anything that can run pacman unattended is root.
+# checkupdates syncs a throwaway copy of the database, so no partial upgrade is left; it exits 2
+# when nothing waits, and `paru -Qua` exits 1.
+if [ "$(uname -s)" != Darwin ]; then
+  repo=$(checkupdates) || [ $? -eq 2 ] || failed="$failed checkupdates"
+  aur=$(paru -Qua) || [ $? -eq 1 ] || failed="$failed paru-Qua"
+  waiting=$({ [ -z "$repo" ] || echo "$repo"; [ -z "$aur" ] || echo "$aur"; } | wc -l)
+  if [ "$waiting" -gt 0 ]; then
+    echo "upkeep: $waiting package updates wait for paru -Syu"
+    notify-send "$waiting package updates wait" "paru -Syu" || true
+  fi
+fi
 # A merge made with GITHUB_TOKEN (Dependabot's, or an agent's auto-merge) starts no run on main, so
 # its pull request's head answers for it. app_id is GitHub Actions: no other app's check counts.
 lint() {
