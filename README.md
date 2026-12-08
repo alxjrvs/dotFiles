@@ -100,7 +100,7 @@ home/.chezmoiscripts/   machine setup: Homebrew, mise, launchd agents, macOS def
 home/.chezmoitemplates/ the declared keys of ~/.claude/settings.json
 home/dot_claude/        user-global Claude Code config and skills
 home/.chezmoi*          chezmoi's own files: config template (which Mac), data (who and which orgs), what each OS
-                        ignores, version floor and remove list
+                        ignores and the remove list
 ```
 
 ## Forking
