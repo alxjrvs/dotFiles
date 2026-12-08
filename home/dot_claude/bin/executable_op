@@ -5,7 +5,7 @@
 # from the claude-agent 1Password Environment mounted at ~/.config/claude-agent/.env, whose reads
 # 1Password approves once per unlock, and goes only to this one op process. The owner signs in,
 # through the desktop app, only for what that account can't do: writes and account admin, an
-# explicit --account, a machine without the mount (the work Mac, CachyOS), and a metadata read of
+# explicit --account, a machine without the mount (the work Mac), and a metadata read of
 # a vault it can't see. Why: docs/adr/0003-claude-op-identity.md in the dotFiles repo.
 here=$(cd "$(dirname "$0")" && pwd)
 [ "${CLAUDE_OP_SHIM-}" != "$here" ] || { echo "op: the real op is not on PATH" >&2; exit 127; }
