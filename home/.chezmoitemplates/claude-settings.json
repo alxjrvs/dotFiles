@@ -36,7 +36,6 @@
       "Bash(op document get*)",
       "Bash(op run*--no-masking*)",
       "Read(~/.config/*/dev.env)",
-      "Read(~/.config/claude-agent/.env)",
       "Read(~/.claude/.credentials.json)",
       "Read(**/.env)",
       "Read(**/.env.local)",
@@ -72,18 +71,7 @@
     "frontend-design@claude-plugins-official": true
   },
   "outputStyle": "Proactive",
-  "hooks": {
-    "SessionStart": [
-      {
-        "hooks": [
-          {
-            "type": "command",
-            "command": "[ -z \"$CLAUDE_ENV_FILE\" ] || grep -qsF .claude/bin \"$CLAUDE_ENV_FILE\" || echo 'export PATH=\"$HOME/.claude/bin:$PATH\"' >> \"$CLAUDE_ENV_FILE\""
-          }
-        ]
-      }
-    ]
-  },
+  "hooks": null,
   "sandbox": {
     "enabled": false
   },
@@ -118,7 +106,7 @@
     "environment": [
       "$defaults",
       "Source control: github.com/{{ .github }} and every repository under it{{ with .ownedOrgs }}, plus the GitHub organizations the user administers: {{ join ", " . }}{{ end }}. Pushes to a non-default branch of any of these are the user's own work landing through pull requests; the default-branch rule above still holds.",
-      "Secrets management: 1Password, through op:// references passed with `op run` and, for agents, ~/.config/claude-agent/.env when that mounted Environment exists; the gh token lives in the login keychain; vendor CLI logins live in their own config files (~/.convex, ~/.expo, netlify, wrangler, ngrok). An agent passes a secret to the program that consumes it, and never reads, prints, copies or re-encodes one."
+      "Secrets management: 1Password, through op:// references passed with `op run`, signed in as the user through the 1Password desktop app (on a Mac the CLI beta asks once and shares that approval across calls); the gh token lives in the login keychain; vendor CLI logins live in their own config files (~/.convex, ~/.expo, netlify, wrangler, ngrok). An agent passes a secret to the program that consumes it, and never reads, prints, copies or re-encodes one."
     ],
     "classifyAllShell": true
   }
