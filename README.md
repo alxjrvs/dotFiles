@@ -1,7 +1,7 @@
 # dotFiles
 
 Dotfiles for [alxjrvs](https://github.com/alxjrvs)'s three machines, a personal Mac, a work Mac
-and MAIA, a CachyOS desktop, managed by [chezmoi](https://www.chezmoi.io). `home/` is the source
+and Memnarch, a CachyOS desktop, managed by [chezmoi](https://www.chezmoi.io). `home/` is the source
 state; `home/.chezmoiignore` decides what lands on which OS. Principles: [`CLAUDE.md`](CLAUDE.md).
 
 ## Fresh Mac
@@ -39,9 +39,9 @@ gh auth refresh -s admin:ssh_signing_key && chezmoi data | jq -r .signingKey | g
 The same environment where Linux allows: zsh, the starship prompt, Ghostty, git signing through
 1Password, mise, Claude Code and desktop, the Brewfile's apps from pacman and the AUR, and Caps Lock
 as Control. `reboot-to-windows` and `reboot-to-bios` (also in the start menu, under System) restart
-into the dual-booted Windows or the BIOS setup once. MAIA's own commands land there too: `gpu-mode` (the
-GPU's LACT profile), `maia-game-watch` (a user service that unloads Ollama's models while a game
-runs) and `souls-launch` (a Steam launch option, set by full path, that offers Seamless Co-op). KRunner (Alt+Space) stands in for Raycast; noTunes, Tuple, OrbStack (Docker instead)
+into the dual-booted Windows or the BIOS setup once. Memnarch's own commands land there too:
+`gpu-mode` (the GPU's LACT profile), `memnarch-game-watch` (a user service that unloads Ollama's
+models while a game runs) and `souls-launch` (a Steam launch option, set by full path, that offers Seamless Co-op). KRunner (Alt+Space) stands in for Raycast; noTunes, Tuple, OrbStack (Docker instead)
 and the extra Claude desktop apps are the Mac's alone. Bring the install current first, then the
 same two commands as a Mac:
 

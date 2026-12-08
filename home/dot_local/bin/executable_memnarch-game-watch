@@ -1,10 +1,11 @@
 #!/bin/bash
 # Frees VRAM for games: when a Steam game starts (its `reaper` process appears), unload every
 # model Ollama has loaded. Models reload on the next request after the game.
-# While a game runs, $XDG_RUNTIME_DIR/maia-gaming exists (for batch jobs to wait on).
-# Runs as the systemd user service maia-game-watch.service. Log: journalctl --user -u maia-game-watch
+# While a game runs, $XDG_RUNTIME_DIR/memnarch-gaming exists (for batch jobs to wait on).
+# Runs as the systemd user service memnarch-game-watch.service.
+# Log: journalctl --user -u memnarch-game-watch
 api=http://127.0.0.1:11434
-flag="${XDG_RUNTIME_DIR:-/run/user/$UID}/maia-gaming"
+flag="${XDG_RUNTIME_DIR:-/run/user/$UID}/memnarch-gaming"
 rm -f "$flag"
 
 unload_all() {

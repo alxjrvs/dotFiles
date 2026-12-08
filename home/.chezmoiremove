@@ -20,11 +20,15 @@
 .claude/skills/butter-stack
 .claude/skills/hook-authoring
 .claude/skills/worktree-triage
-# MAIA's commands moved from ~/bin to ~/.local/bin, which every shell has on PATH.
+# Memnarch's commands moved from ~/bin to ~/.local/bin, which every shell has on PATH.
 bin/gpu-mode
 bin/maia-game-watch
 bin/souls-launch
 bin/reboot-to-windows
+# The game watcher took the desktop's new name, Memnarch; its enable link goes with the old unit.
+.local/bin/maia-game-watch
+.config/systemd/user/maia-game-watch.service
+.config/systemd/user/default.target.wants/maia-game-watch.service
 # fd skips hidden files and honours .gitignore by default; the old global ignore added nothing.
 .config/fd/ignore
 # Bun installs new releases at once again; the global week-long minimumReleaseAge blocked our own fresh packages.

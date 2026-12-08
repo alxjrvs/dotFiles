@@ -31,7 +31,7 @@ case "$*" in
 esac
 
 mode=${SOULS_MODE:-}
-# Over Steam Remote Play the menu opens on MAIA's own desktop, which the stream can't show
+# Over Steam Remote Play the menu opens on Memnarch's own desktop, which the stream can't show
 # (KDE Wayland, no -pipewire): the Deck sees black and the launch waits on a hidden click.
 # Steam sets SteamStreaming=1 for streamed launches, so take the last mode instead.
 if [[ -z $mode && ${SteamStreaming:-0} == 1 ]]; then

@@ -17,10 +17,10 @@ sudo pacman -S --needed --noconfirm \
   ghostty code obs-studio discord claude-desktop docker docker-buildx docker-compose \
   paru
 
-# What MAIA's ~/.local/bin commands call: LACT (gpu-mode), Ollama on ROCm and Steam
-# (maia-game-watch), kdialog (souls-launch), efibootmgr (reboot-to-windows). Each only when its
+# What Memnarch's ~/.local/bin commands call: LACT (gpu-mode), Ollama on ROCm and Steam
+# (memnarch-game-watch), kdialog (souls-launch), efibootmgr (reboot-to-windows). Each only when its
 # command is missing, so a copy installed another way (Ollama's script, lact-git) is left alone.
-say "MAIA's command dependencies"
+say "Memnarch's command dependencies"
 missing=()
 for pair in lact:lact ollama:ollama-rocm steam:steam kdialog:kdialog efibootmgr:efibootmgr; do
   command -v "${pair%%:*}" > /dev/null || missing+=("${pair#*:}")
