@@ -65,3 +65,7 @@ jobs:
         env:
           MISE_GITHUB_TOKEN: ${{ github.token }}
       - run: mise run apply-check
+        env:
+          # Ubuntu's own /etc/zsh/zshrc runs a compinit that asks about the runner's insecure fpath
+          # directories, and with no terminal aborts; the zshrc runs its own, which skips them.
+          skip_global_compinit: 1
