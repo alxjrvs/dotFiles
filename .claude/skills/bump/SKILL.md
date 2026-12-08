@@ -1,10 +1,10 @@
 ---
 name: bump
-description: Move this repo's five linter pins in mise.toml to their newest week-old releases, in one PR. What the monthly Routine runs.
+description: Move this repo's five linter pins in mise.toml to their newest week-old releases, in one PR. What the weekly Routine runs.
 disable-model-invocation: true
 ---
 
-# dotFiles: the monthly bump
+# dotFiles: the weekly bump
 
 What a scheduled Routine runs here (`/bump`). It moves the pins nothing else moves: the five
 linters in `mise.toml`. Dependabot owns the workflow actions.

@@ -77,7 +77,7 @@ To hack on this repo, clone it to `~/Code/dotFiles`; chezmoi keeps its own copy.
 | a PR landed | nothing: the nightly upkeep applies a main whose `lint` is green. `chezmoi update` for it now, or when upkeep skipped it: a red main, a file edited by hand (it names them), or no network |
 | drift | `chezmoi verify` |
 | upgrade | nightly: `mise run upkeep` upgrades, then applies main; a failure is a notification pointing at `~/Library/Logs/upkeep.log` (CachyOS: `~/.local/state/upkeep.log`, and `paru -Syu` for packages, with a notification when updates wait: `pacman -Syu` skips the AUR's, 1Password, Chrome and Slack among them). Apps update themselves |
-| a pin | monthly: a Routine runs `/bump` ([`.claude/skills/bump`](.claude/skills/bump/SKILL.md)) |
+| a pin | weekly: a Routine runs `/bump` ([`.claude/skills/bump`](.claude/skills/bump/SKILL.md)) |
 | add a work org | one entry in `home/.chezmoidata.toml` |
 | the repo settings | [`.github/gate.sh`](.github/gate.sh), run by the owner |
 
@@ -112,7 +112,7 @@ home/.chezmoi*          chezmoi's own files: config template (what verify skips)
 Use this template, or fork it to keep pulling upstream (then turn on its Actions, which GitHub
 leaves off in a fork). Edit `home/.chezmoidata.toml`: who you are lives there alone, and lint fails
 on your GitHub user anywhere else. Then run `.github/gate.sh` from your
-clone, and the Fresh Mac command with your fork's name. The monthly bump is a Routine on your own
+clone, and the Fresh Mac command with your fork's name. The weekly bump is a Routine on your own
 account: `/schedule` one whose prompt is `/bump`. Give it a cloud environment whose setup script is
 `cd <repo dir> && CLAUDE_CODE_REMOTE=true CLAUDE_PROJECT_DIR=$PWD .claude/hooks/session-start.sh`,
 so its VM snapshot holds the linters and chezmoi rather than building them on every run. Keep
