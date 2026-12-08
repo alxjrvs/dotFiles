@@ -80,6 +80,7 @@
   },
   "disableAgentView": true,
   "autoMemoryEnabled": false,
+  "cleanupPeriodDays": 90,
   "desktopSessionCleanupPeriodDays": 90,
   "theme": "auto",
   "tui": "fullscreen",
