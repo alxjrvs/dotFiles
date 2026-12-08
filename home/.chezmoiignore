@@ -11,10 +11,11 @@ Library
 .chezmoiscripts/50-claude-profiles.sh
 {{- end }}
 {{- if ne (dig "osRelease" "id" "" .chezmoi) "cachyos" }}
-# CachyOS's own: pacman and the AUR, systemd user units, Plasma's settings, the reboots into the
-# dual-booted Windows or the BIOS with their start-menu entries, Memnarch's GPU and game commands,
-# and Steam started with -pipewire.
+# CachyOS's own: pacman and the AUR, systemd user units and the session's environment, Plasma's
+# settings, the reboots into the dual-booted Windows or the BIOS with their start-menu entries,
+# Memnarch's GPU and game commands, and Steam started with -pipewire.
 .config/systemd
+.config/environment.d
 .local/bin/reboot-to-*
 .local/bin/gpu-mode
 .local/bin/memnarch-game-watch
