@@ -7,6 +7,11 @@ adjust-cell-height = -1
 
 mouse-hide-while-typing = true
 
+# The quick terminal, one key from any app on both machines: Cmd+` on the Mac, where it takes
+# over window cycling, and Meta+` on Plasma. macOS asks once for Accessibility; on Plasma the
+# desktop portal registers it.
+keybind = global:super+backquote=toggle_quick_terminal
+
 # zsh even when the desktop session's $SHELL predates chsh (CachyOS ships fish).
 command = /bin/zsh
 
