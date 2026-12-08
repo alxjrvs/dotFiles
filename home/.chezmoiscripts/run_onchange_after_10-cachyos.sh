@@ -2,7 +2,7 @@
 # CachyOS: the Brewfile's CLIs and apps from pacman, or the AUR where Arch has no package, zsh as
 # the login shell, and what Claude desktop's Cowork needs. Re-runs when
 # this script changes; installs, never upgrades (that is `paru -Syu`, by hand: `pacman -Syu` alone
-# skips the AUR packages below).
+# skips the AUR packages below; upkeep says when updates wait, with pacman-contrib's checkupdates).
 # Each step says what it does first.
 set -euo pipefail
 say() { printf 'cachyos: %s\n' "$*"; }
@@ -15,7 +15,7 @@ say "packages"
 sudo pacman -S --needed --noconfirm \
   zsh git curl jq ripgrep fd fzf github-cli starship wl-clipboard xdg-utils unzip ttf-fira-code \
   ghostty obs-studio discord claude-desktop docker docker-buildx docker-compose \
-  paru
+  paru pacman-contrib
 
 # What Memnarch's ~/.local/bin commands call: LACT (gpu-mode), Ollama on ROCm and Steam
 # (memnarch-game-watch), kdialog (souls-launch), efibootmgr (reboot-to-windows). Each only when its
