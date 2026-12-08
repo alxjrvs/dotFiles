@@ -34,7 +34,7 @@ ahead      = '[^$count](green)'
 behind     = '[v$count](red)'
 diverged   = '[^$ahead_count](green)[v$behind_count](red)'
 
-# Over SSH only (starship's default), so a shell on MAIA reads as MAIA's.
+# Over SSH only (starship's default), so a shell on Memnarch reads as Memnarch's.
 [hostname]
 format = '[$hostname](bold purple) '
 
