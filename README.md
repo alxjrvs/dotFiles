@@ -61,10 +61,9 @@ The first apply asks for your password for pacman, and paru asks before it build
 It makes zsh the login shell, adds you to `kvm` and runs Docker rootless, as your own daemon, so
 log out and back in after it.
 Between the two commands, set up 1Password as on a Mac (Settings › Developer: the SSH agent and the
-CLI integration); its agent socket is `~/.1password/agent.sock`. Then open the `claude-agent`
-Environment in the app and connect a Local .env file at `~/.config/claude-agent/.env`, so Claude's
-`op` calls read as the agent service account, as on the personal Mac
-([ADR 0003](docs/adr/0003-claude-op-identity.md)). Upkeep is a systemd user timer;
+CLI integration); its agent socket is `~/.1password/agent.sock`. Claude's `op` calls sign in as
+you through the app ([ADR 0004](docs/adr/0004-op-cli-beta-shared-approval.md)). Upkeep is a
+systemd user timer;
 a failure is a notification pointing at `~/.local/state/upkeep.log`.
 
 To hack on this repo, clone it to `~/Code/dotFiles`; chezmoi keeps its own copy.

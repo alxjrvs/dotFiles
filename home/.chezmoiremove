@@ -35,3 +35,5 @@ bin/reboot-to-windows
 .bunfig.toml
 # The user-level instructions are retired: the owner keeps none.
 .claude/CLAUDE.md
+# The agent op shim is retired: the 1Password CLI beta shares one app approval (docs/adr/0004).
+.claude/bin/op
