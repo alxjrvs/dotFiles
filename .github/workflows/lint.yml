@@ -47,3 +47,21 @@ jobs:
         env:
           MISE_GLOBAL_CONFIG_FILE: ${{ github.workspace }}/home/dot_config/mise/config.toml
           MISE_GITHUB_TOKEN: ${{ github.token }}
+
+  # apply-check on Linux, which no other job applies to: lint renders CachyOS from a Mac, so a
+  # Linux-only break in the shared files (the shell, git's helpers) would first show on Memnarch.
+  # Not required, like runtimes.
+  linux:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      # apply-check starts the applied login shell; the runner has no zsh.
+      - run: sudo apt-get update -q && sudo apt-get install -y -q zsh
+      - uses: jdx/mise-action@924e7c586e33d7d4bae9c14e26c5d22e2beb6e78 # v5.3.0
+        env:
+          MISE_GITHUB_TOKEN: ${{ github.token }}
+      - run: mise run apply-check
