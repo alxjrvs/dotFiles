@@ -24,14 +24,26 @@ jobs:
           # apply-check compares the managed targets with main's.
           fetch-depth: 0
           persist-credentials: false
-      # Also installs every tool the machine's mise config names, so a renamed tool fails here and
-      # not on the next apply.
       - uses: jdx/mise-action@924e7c586e33d7d4bae9c14e26c5d22e2beb6e78 # v5.3.0
         env:
-          MISE_GLOBAL_CONFIG_FILE: ${{ github.workspace }}/home/dot_config/mise/config.toml
           # Anonymous GitHub API calls hit the rate limit and turned main red; contents: read only.
           MISE_GITHUB_TOKEN: ${{ github.token }}
       - run: mise run lint
         env:
           GH_TOKEN: ${{ github.token }}
       - run: mise run apply-check
+
+  # Every tool the machines' mise config names, installed as an apply would, so a renamed or broken
+  # tool fails here and not on the next apply. Not required: one upstream glitch in a runtime (a
+  # bun checksum, #597) must not block every pull request.
+  runtimes:
+    runs-on: macos-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: jdx/mise-action@924e7c586e33d7d4bae9c14e26c5d22e2beb6e78 # v5.3.0
+        env:
+          MISE_GLOBAL_CONFIG_FILE: ${{ github.workspace }}/home/dot_config/mise/config.toml
+          MISE_GITHUB_TOKEN: ${{ github.token }}
