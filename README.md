@@ -16,8 +16,8 @@ sh -c "$(curl -fsLS get.chezmoi.io)" -- -b ~/.local/bin init --apply --use-built
 gh auth login --scopes workflow && chezmoi apply
 ```
 
-The first apply asks which Mac this is (personal or work), then for your password once, for
-Homebrew. A Mac set up before the question existed answers it with `chezmoi init`. Anything that needs `gh auth login` lands on the second. The `workflow` scope lets a push change
+The first apply asks for your password once, for Homebrew. Anything that needs `gh auth login`
+lands on the second. The `workflow` scope lets a push change
 `.github/workflows/`.
 
 Between the two commands:
@@ -41,7 +41,7 @@ The same environment where Linux allows: zsh, the starship prompt, Ghostty, git 
 as Control. `reboot-to-windows` and `reboot-to-bios` (also in the start menu, under System) restart
 into the dual-booted Windows or the BIOS setup once. Memnarch's own commands land there too:
 `gpu-mode` (the GPU's LACT profile), `memnarch-game-watch` (a user service that unloads Ollama's
-models while a game runs) and `souls-launch` (a Steam launch option, set by full path, that offers Seamless Co-op). KRunner (Alt+Space) stands in for Raycast; noTunes, Tuple, OrbStack (Docker instead)
+models while a game runs) and `souls-launch` (a Steam launch option, set by full path, that offers Seamless Co-op). KRunner (Alt+Space) stands in for Raycast; noTunes, Tuple, OrbStack (rootless Docker instead)
 and the extra Claude desktop apps are the Mac's alone. Bring the install current first, then the
 same two commands as a Mac:
 
@@ -58,7 +58,8 @@ gh auth login --scopes workflow && chezmoi apply
 ```
 
 The first apply asks for your password for pacman, and paru asks before it builds an AUR package.
-It makes zsh the login shell and adds you to `docker` and `kvm`, so log out and back in after it.
+It makes zsh the login shell, adds you to `kvm` and runs Docker rootless, as your own daemon, so
+log out and back in after it.
 Between the two commands, set up 1Password as on a Mac (Settings › Developer: the SSH agent and the
 CLI integration); its agent socket is `~/.1password/agent.sock`. Then open the `claude-agent`
 Environment in the app and connect a Local .env file at `~/.config/claude-agent/.env`, so Claude's
@@ -102,8 +103,8 @@ home/.chezmoiscripts/   machine setup: Homebrew, mise, launchd agents, macOS def
                         Claude desktop app per extra account; on CachyOS, pacman, systemd units and Plasma
 home/.chezmoitemplates/ the declared keys of ~/.claude/settings.json
 home/dot_claude/        user-global Claude Code config and skills
-home/.chezmoi*          chezmoi's own files: config template (which Mac), data (who and which orgs), what each OS
-                        ignores and the remove list
+home/.chezmoi*          chezmoi's own files: config template (what verify skips), data (who and which orgs),
+                        what each OS ignores and the remove list
 ```
 
 ## Forking

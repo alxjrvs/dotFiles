@@ -2,8 +2,8 @@
 
 A [chezmoi](https://www.chezmoi.io) source repo for a personal Mac, a work Mac and Memnarch, a
 CachyOS desktop; there is no engine code. `home/` is the source state (chezmoi's `dot_`/`private_`
-naming); everything else is repo plumbing. `home/.chezmoiignore` decides what lands on which OS, and
-`.mac` (personal or work, asked once at init) is where a difference between the Macs goes.
+naming); everything else is repo plumbing. `home/.chezmoiignore` decides what lands on which OS;
+the two Macs take the same files.
 
 Small and legible beats clever: native over custom, and every file earns its place. Comments say
 why, never how.

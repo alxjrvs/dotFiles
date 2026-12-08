@@ -15,7 +15,7 @@ sudo -v
 say "packages"
 sudo pacman -S --needed --noconfirm \
   zsh git curl jq ripgrep fd fzf github-cli starship wl-clipboard xdg-utils unzip ttf-fira-code \
-  ghostty obs-studio discord claude-desktop docker docker-buildx docker-compose \
+  ghostty obs-studio discord claude-desktop docker docker-buildx docker-compose slirp4netns \
   bubblewrap socat paru pacman-contrib
 
 # What Memnarch's ~/.local/bin commands call: LACT (gpu-mode), Ollama on ROCm and Steam
@@ -33,13 +33,20 @@ if ((${#missing[@]})); then sudo pacman -S --needed --noconfirm "${missing[@]}";
 # the Dev Containers one among them. The two conflict, so paru asks once to remove `code`.
 say "AUR packages"
 paru -S --needed 1password 1password-cli google-chrome slack-desktop google-cloud-cli ngrok \
-  visual-studio-code-bin
+  visual-studio-code-bin docker-rootless-extras
 
-# Containers as OrbStack gives them on the Mac: the engine on demand, and docker without sudo. The
-# docker group is root on this machine by another name.
-say "Docker: the socket, and $USER in docker"
-sudo systemctl enable --now docker.socket
-if ! id -nG "$USER" | grep -qw docker; then sudo usermod -aG docker "$USER"; fi
+# Containers as OrbStack gives them on the Mac: the engine on demand, docker without sudo, and no
+# root behind it. The docker group is root by another name, so the daemon is rootless Docker, the
+# user's own, started by its socket; environment.d's DOCKER_HOST points every app at it.
+say "Docker: rootless, on demand"
+# Its user namespace maps 65536 subordinate IDs, the range Docker's docs give.
+grep -qs "^$USER:" /etc/subuid || sudo usermod --add-subuids 231072-296607 "$USER"
+grep -qs "^$USER:" /etc/subgid || sudo usermod --add-subgids 231072-296607 "$USER"
+# A machine set up before this ran the system daemon with $USER in docker; both go. The group
+# leaves at the next login.
+sudo systemctl disable --now docker.service docker.socket
+if id -nG "$USER" | grep -qw docker; then sudo gpasswd -d "$USER" docker; fi
+systemctl --user enable --now docker.socket
 
 # Cowork's VM talks over vhost-vsock, which only kvm members can open: the module at every boot,
 # as Claude desktop's docs give it. Groups apply from the next login.
