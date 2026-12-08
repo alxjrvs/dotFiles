@@ -41,7 +41,7 @@ The same environment where Linux allows: zsh, the starship prompt, Ghostty, git 
 as Control. `reboot-to-windows` and `reboot-to-bios` (also in the start menu, under System) restart
 into the dual-booted Windows or the BIOS setup once. Memnarch's own commands land there too:
 `gpu-mode` (the GPU's LACT profile), `memnarch-game-watch` (a user service that unloads Ollama's
-models while a game runs) and `souls-launch` (a Steam launch option, set by full path, that offers Seamless Co-op). KRunner (Alt+Space) stands in for Raycast; noTunes, Tuple, OrbStack (Docker instead)
+models while a game runs) and `souls-launch` (a Steam launch option, set by full path, that offers Seamless Co-op). KRunner (Alt+Space) stands in for Raycast; noTunes, Tuple, OrbStack (rootless Docker instead)
 and the extra Claude desktop apps are the Mac's alone. Bring the install current first, then the
 same two commands as a Mac:
 
@@ -58,7 +58,8 @@ gh auth login --scopes workflow && chezmoi apply
 ```
 
 The first apply asks for your password for pacman, and paru asks before it builds an AUR package.
-It makes zsh the login shell and adds you to `docker` and `kvm`, so log out and back in after it.
+It makes zsh the login shell, adds you to `kvm` and runs Docker rootless, as your own daemon, so
+log out and back in after it.
 Between the two commands, set up 1Password as on a Mac (Settings › Developer: the SSH agent and the
 CLI integration); its agent socket is `~/.1password/agent.sock`. Upkeep is a systemd user timer;
 a failure is a notification pointing at `~/.local/state/upkeep.log`.
