@@ -115,7 +115,7 @@ fi
     test "$(email "ssh://git@github.com/$org/app.git")" = "$work"
     test "$(email "https://gitlab.com/$org/app.git")" = "$personal"
   done
-  test "$(email "https://github.com/$(jq -r .github <<< "$data")/dotFiles.git")" = "$personal"
+  test "$(email "https://github.com/$(jq -r .repo <<< "$data").git")" = "$personal"
   # The git pairs settings.json hands every agent session, read back through git. Last: the
   # first value is `false` and would mask the signing assertion above.
   eval "$(jq -r '.env | to_entries[] | select(.key | startswith("GIT_CONFIG_")) |

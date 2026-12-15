@@ -9,7 +9,7 @@ state; `home/.chezmoiignore` decides what lands on which OS. Principles: [`CLAUD
 Run this, then open a new terminal (the applied `~/.zprofile` puts `gh` and `chezmoi` on PATH):
 
 ```bash
-sh -c "$(curl -fsLS get.chezmoi.io)" -- -b ~/.local/bin init --apply --use-builtin-git=true alxjrvs/dotFiles
+sh -c "$(curl -fsLS get.chezmoi.io)" -- -b ~/.local/bin init --apply --use-builtin-git=true jrvs-works/dotFiles
 ```
 
 ```bash
@@ -50,7 +50,7 @@ sudo pacman -Syu
 ```
 
 ```bash
-sh -c "$(curl -fsLS get.chezmoi.io)" -- -b ~/.local/bin init --apply --use-builtin-git=true alxjrvs/dotFiles
+sh -c "$(curl -fsLS get.chezmoi.io)" -- -b ~/.local/bin init --apply --use-builtin-git=true jrvs-works/dotFiles
 ```
 
 ```bash

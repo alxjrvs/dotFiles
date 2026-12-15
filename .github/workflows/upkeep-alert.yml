@@ -10,17 +10,23 @@ permissions: {}
 
 jobs:
   mention:
-    if: >-
-      github.event.issue.user.login == github.repository_owner &&
-      startsWith(github.event.issue.title, 'bump failed')
+    if: startsWith(github.event.issue.title, 'bump failed')
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
+      contents: read
       issues: write
     steps:
-      - run: gh issue comment "$ISSUE" --repo "$REPO" --body "@$OWNER"
+      # The owner is .chezmoidata.toml's `github`, not the repo's owner, which is an org.
+      - run: |
+          set -euo pipefail
+          raw=$(gh api -H 'Accept: application/vnd.github.raw' "repos/$REPO/contents/home/.chezmoidata.toml")
+          owner=$(sed -n 's/^github = "\(.*\)"$/\1/p' <<< "$raw")
+          if [ -n "$owner" ] && [ "$AUTHOR" = "$owner" ]; then
+            gh issue comment "$ISSUE" --repo "$REPO" --body "@$owner"
+          fi
         env:
           GH_TOKEN: ${{ github.token }}
           ISSUE: ${{ github.event.issue.number }}
           REPO: ${{ github.repository }}
-          OWNER: ${{ github.repository_owner }}
+          AUTHOR: ${{ github.event.issue.user.login }}
