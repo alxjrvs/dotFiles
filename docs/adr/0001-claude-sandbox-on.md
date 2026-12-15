@@ -2,8 +2,8 @@
 
 ## Status
 
-Accepted, 2026-12-08. The owner asked for it, and ran the test plan in its PR on the Mac and on
-Memnarch before it merged.
+Accepted, 2026-12-15. The owner asked for it, and merged it before the test plan in its PR had
+been run on the Mac or on Memnarch; a step of that plan that fails is reopen rule 1's evidence.
 
 ## Context
 
