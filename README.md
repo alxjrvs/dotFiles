@@ -9,7 +9,7 @@ state; `home/.chezmoiignore` decides what lands on which OS. Principles: [`CLAUD
 Run this, then open a new terminal (the applied `~/.zprofile` puts `gh` and `chezmoi` on PATH):
 
 ```bash
-sh -c "$(curl -fsLS get.chezmoi.io)" -- -b ~/.local/bin init --apply --use-builtin-git=true alxjrvs/dotFiles
+sh -c "$(curl -fsLS get.chezmoi.io)" -- -b ~/.local/bin init --apply --use-builtin-git=true jrvs-works/dotFiles
 ```
 
 ```bash
@@ -50,7 +50,7 @@ sudo pacman -Syu
 ```
 
 ```bash
-sh -c "$(curl -fsLS get.chezmoi.io)" -- -b ~/.local/bin init --apply --use-builtin-git=true alxjrvs/dotFiles
+sh -c "$(curl -fsLS get.chezmoi.io)" -- -b ~/.local/bin init --apply --use-builtin-git=true jrvs-works/dotFiles
 ```
 
 ```bash
@@ -61,10 +61,9 @@ The first apply asks for your password for pacman, and paru asks before it build
 It makes zsh the login shell, adds you to `kvm` and runs Docker rootless, as your own daemon, so
 log out and back in after it.
 Between the two commands, set up 1Password as on a Mac (Settings › Developer: the SSH agent and the
-CLI integration); its agent socket is `~/.1password/agent.sock`. Then open the `claude-agent`
-Environment in the app and connect a Local .env file at `~/.config/claude-agent/.env`, so Claude's
-`op` calls read as the agent service account, as on the personal Mac
-([ADR 0003](docs/adr/0003-claude-op-identity.md)). Upkeep is a systemd user timer;
+CLI integration); its agent socket is `~/.1password/agent.sock`. Claude's `op` calls sign in as
+you through the app ([ADR 0004](docs/adr/0004-op-cli-beta-shared-approval.md)). Upkeep is a
+systemd user timer;
 a failure is a notification pointing at `~/.local/state/upkeep.log`.
 
 To hack on this repo, clone it to `~/Code/dotFiles`; chezmoi keeps its own copy.
@@ -77,7 +76,7 @@ To hack on this repo, clone it to `~/Code/dotFiles`; chezmoi keeps its own copy.
 | a PR landed | nothing: the nightly upkeep applies a main whose `lint` is green. `chezmoi update` for it now, or when upkeep skipped it: a red main, a file edited by hand (it names them), or no network |
 | drift | `chezmoi verify` |
 | upgrade | nightly: `mise run upkeep` upgrades, then applies main; a failure is a notification pointing at `~/Library/Logs/upkeep.log` (CachyOS: `~/.local/state/upkeep.log`, and `paru -Syu` for packages, with a notification when updates wait: `pacman -Syu` skips the AUR's, 1Password, Chrome and Slack among them). Apps update themselves |
-| a pin | monthly: a Routine runs `/bump` ([`.claude/skills/bump`](.claude/skills/bump/SKILL.md)) |
+| a pin | weekly: a Routine runs `/bump` ([`.claude/skills/bump`](.claude/skills/bump/SKILL.md)) |
 | add a work org | one entry in `home/.chezmoidata.toml` |
 | the repo settings | [`.github/gate.sh`](.github/gate.sh), run by the owner |
 
@@ -112,7 +111,7 @@ home/.chezmoi*          chezmoi's own files: config template (what verify skips)
 Use this template, or fork it to keep pulling upstream (then turn on its Actions, which GitHub
 leaves off in a fork). Edit `home/.chezmoidata.toml`: who you are lives there alone, and lint fails
 on your GitHub user anywhere else. Then run `.github/gate.sh` from your
-clone, and the Fresh Mac command with your fork's name. The monthly bump is a Routine on your own
+clone, and the Fresh Mac command with your fork's name. The weekly bump is a Routine on your own
 account: `/schedule` one whose prompt is `/bump`. Give it a cloud environment whose setup script is
 `cd <repo dir> && CLAUDE_CODE_REMOTE=true CLAUDE_PROJECT_DIR=$PWD .claude/hooks/session-start.sh`,
 so its VM snapshot holds the linters and chezmoi rather than building them on every run. Keep

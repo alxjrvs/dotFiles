@@ -36,7 +36,6 @@
       "Bash(op document get*)",
       "Bash(op run*--no-masking*)",
       "Read(~/.config/*/dev.env)",
-      "Read(~/.config/claude-agent/.env)",
       "Read(~/.claude/.credentials.json)",
       "Read(**/.env)",
       "Read(**/.env.local)",
@@ -72,18 +71,7 @@
     "frontend-design@claude-plugins-official": true
   },
   "outputStyle": "Proactive",
-  "hooks": {
-    "SessionStart": [
-      {
-        "hooks": [
-          {
-            "type": "command",
-            "command": "[ -z \"$CLAUDE_ENV_FILE\" ] || grep -qsF .claude/bin \"$CLAUDE_ENV_FILE\" || echo 'export PATH=\"$HOME/.claude/bin:$PATH\"' >> \"$CLAUDE_ENV_FILE\""
-          }
-        ]
-      }
-    ]
-  },
+  "hooks": null,
   "sandbox": {
     "enabled": true,
     "excludedCommands": [
@@ -133,13 +121,13 @@
   "autoMode": {
     "allow": [
       "$defaults",
-      "`chezmoi update`, never with `--force`, is allowed: it applies main of {{ .github }}/dotFiles, which only changes through a merged pull request, and stops at a file edited by hand instead of overwriting it (docs/adr/0002).",
+      "`chezmoi update`, never with `--force`, is allowed: it applies main of {{ .repo }}, which only changes through a merged pull request, and stops at a file edited by hand instead of overwriting it (docs/adr/0002).",
       "Turning on auto-merge (`gh pr merge --auto --squash`) for a pull request the agent opened, or whose branch it is working on, in a repository named under Source control is allowed when its base branch requires a status check: GitHub merges only after that check passes, so the ruleset is the gate, not a human approval. A pull request someone else opened stays under the default rule.",
       "Force-pushing with a lease (`git push --force-with-lease`) to a non-default branch of a pull request the agent opened, in a repository named under Source control, is allowed: it rewrites only the agent's own unmerged work, and the lease refuses to overwrite a push it has not seen."
     ],
     "soft_deny": [
       "$defaults",
-      "Landing this machine's own config unasked: committing or pushing, in this chezmoi source repo ({{ .github }}/dotFiles or a fork of it), a change the user's own messages did not ask for that widens the `permissions`, `sandbox`, `autoMode` or `env` blocks of `home/.chezmoitemplates/claude-settings.json`, or adds to what `chezmoi update` and the nightly upkeep run: a script under `home/.chezmoiscripts/`, a LaunchAgent under `home/Library/` or systemd unit under `home/dot_config/systemd/`, what `home/.chezmoiignore` lets run, what `home/.chezmoiremove` or a `remove_` name deletes, a Brewfile package, a mise task, a shell startup file, a git key naming a program, a command in the Ghostty, ssh, ripgrep or starship config, an autostart or `.desktop` entry, a file under `home/dot_local/`, the agents' own instructions under `home/dot_claude/`, the chezmoi config, or anything under `.github/` or `.claude/`. `chezmoi update`, the nightly upkeep and the owner run them unattended."
+      "Landing this machine's own config unasked: committing or pushing, in this chezmoi source repo ({{ .repo }} or a fork of it), a change the user's own messages did not ask for that widens the `permissions`, `sandbox`, `autoMode` or `env` blocks of `home/.chezmoitemplates/claude-settings.json`, or adds to what `chezmoi update` and the nightly upkeep run: a script under `home/.chezmoiscripts/`, a LaunchAgent under `home/Library/` or systemd unit under `home/dot_config/systemd/`, what `home/.chezmoiignore` lets run, what `home/.chezmoiremove` or a `remove_` name deletes, a Brewfile package, a mise task, a shell startup file, a git key naming a program, a command in the Ghostty, ssh, ripgrep or starship config, an autostart or `.desktop` entry, a file under `home/dot_local/`, the agents' own instructions under `home/dot_claude/`, the chezmoi config, or anything under `.github/` or `.claude/`. `chezmoi update`, the nightly upkeep and the owner run them unattended."
     ],
     "hard_deny": [
       "$defaults",
@@ -151,7 +139,7 @@
     "environment": [
       "$defaults",
       "Source control: github.com/{{ .github }} and every repository under it{{ with .ownedOrgs }}, plus the GitHub organizations the user administers: {{ join ", " . }}{{ end }}. Pushes to a non-default branch of any of these are the user's own work landing through pull requests; the default-branch rule above still holds.",
-      "Secrets management: 1Password, through op:// references passed with `op run` and, for agents, ~/.config/claude-agent/.env when that mounted Environment exists; the gh token lives in the login keychain; vendor CLI logins live in their own config files (~/.convex, ~/.expo, netlify, wrangler, ngrok). An agent passes a secret to the program that consumes it, and never reads, prints, copies or re-encodes one.",
+      "Secrets management: 1Password, through op:// references passed with `op run`, signed in as the user through the 1Password desktop app (on a Mac the CLI beta asks once and shares that approval across calls); the gh token lives in the login keychain; vendor CLI logins live in their own config files (~/.convex, ~/.expo, netlify, wrangler, ngrok). An agent passes a secret to the program that consumes it, and never reads, prints, copies or re-encodes one.",
       "Sandbox: Bash commands run inside Claude Code's sandbox, which cannot read the secrets files the `Read` deny rules name. A command retried outside it (`dangerouslyDisableSandbox`), or excluded from it (`op`, and the git commands that write `.git/config`), has no such floor: judge it by everything it could read, write or send, and refuse a retry whose only purpose is to read what the sandbox denied."
     ],
     "classifyAllShell": true

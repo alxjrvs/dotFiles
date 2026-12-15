@@ -56,8 +56,10 @@ Option 3.
   is not hands off.
 - **A host not listed.** `strictAllowlist` stays off, so in auto mode a command names the extra
   hosts it needs and the classifier judges them with it.
-- **`excludedCommands`.** `op *`, because `~/.claude/bin/op` reads the service-account token from
-  one of the denied files. The git subcommands that write `.git/config`, because the sandbox
+- **`excludedCommands`.** `op *`, so that `op` signs in through the desktop app the way ADR 0004's
+  test of the CLI beta's shared approval did (with the sandbox off), and so that `op run -- <cmd>`
+  hands its secrets to a command that can reach the host they are for, which the allowlist rarely
+  names (wrangler, netlify, convex). The git subcommands that write `.git/config`, because the sandbox
   protects that file and `allowWrite` cannot lift it.
 - **Kept inside.** gh, through `allowMachLookup` of `com.apple.trustd.agent` (#524 measured it);
   the documentation's alternative, excluding `gh *`, gives it full access.
@@ -72,8 +74,9 @@ Option 3.
 
 - An excluded `op run -- <cmd>` runs `<cmd>` outside the sandbox, and an excluded git command
   runs its hooks there. Both still pass the classifier and the `Bash(...)` deny rules.
-- An `op` started inside a sandboxed command cannot read the token, so it signs in as the owner,
-  with a biometric prompt.
+- An `op` started inside a sandboxed command (one mixed with others) reaches the desktop app on
+  the Mac through `allowMachLookup`; whether the beta's shared approval holds there is untested, so
+  it may ask again.
 - A call that mixes an excluded command with others (`git fetch && git switch -c …`) stays
   sandboxed, so the config write fails and the retry goes to the classifier.
 - A tool that treats a refused `.env` as fatal still fails, and needs the retry.

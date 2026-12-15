@@ -1,6 +1,6 @@
 # Claude's op calls read as the agent service account and write as the owner
 
-- Status: accepted
+- Status: superseded by [ADR 0004](0004-op-cli-beta-shared-approval.md)
 - Date: 2026-11-17; Memnarch added 2026-12-08
 
 ## Context and Problem Statement
