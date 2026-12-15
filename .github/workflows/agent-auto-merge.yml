@@ -19,7 +19,6 @@ jobs:
     if: >-
       !github.event.pull_request.draft &&
       github.event.pull_request.base.ref == 'main' &&
-      github.event.pull_request.user.login == github.repository_owner &&
       github.event.pull_request.head.repo.full_name == github.repository &&
       startsWith(github.event.pull_request.head.ref, 'claude/')
     runs-on: ubuntu-latest
@@ -31,6 +30,13 @@ jobs:
       - shell: bash
         run: |
           set -euo pipefail
+          # The owner is .chezmoidata.toml's `github` on main, not the repo's owner, which is an org.
+          raw=$(gh api -H 'Accept: application/vnd.github.raw' "repos/$REPO/contents/home/.chezmoidata.toml")
+          owner=$(sed -n 's/^github = "\(.*\)"$/\1/p' <<< "$raw")
+          if [ -z "$owner" ] || [ "$AUTHOR" != "$owner" ]; then
+            echo "Not opened by the owner: it merges only when the owner asked."
+            exit 0
+          fi
           # Whole paths, never a directory: chezmoi runs a `run_` or `modify_` name wherever it sits.
           # Nothing reads these at apply, upkeep, CI or session start.
           allow='^(README\.md|LICENSE|home/Screenshots/\.keep)$'
@@ -52,4 +58,5 @@ jobs:
           PR: ${{ github.event.pull_request.html_url }}
           REPO: ${{ github.repository }}
           N: ${{ github.event.pull_request.number }}
+          AUTHOR: ${{ github.event.pull_request.user.login }}
           GH_TOKEN: ${{ github.token }}
