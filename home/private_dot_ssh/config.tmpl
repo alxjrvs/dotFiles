@@ -1,6 +1,22 @@
 # OrbStack re-adds this line on every update; declared, it is not drift. A missing file is skipped.
 Include ~/.orbstack/ssh/config
 
+Host memnarch
+  # Memnarch (Linux box). SSH allows only IPv4 from 10.0.0.0/24, keys only.
+  # Wired 10.0.0.91 (DHCP reservation on the router); Wi-Fi fallback is 10.0.0.78 (ssh memnarch-wifi).
+  HostName 10.0.0.91
+  User alxjrvs
+  AddressFamily inet
+  HostKeyAlias memnarch
+  StrictHostKeyChecking yes
+
+Host memnarch-wifi
+  HostName 10.0.0.78
+  User alxjrvs
+  AddressFamily inet
+  HostKeyAlias memnarch
+  StrictHostKeyChecking yes
+
 Host *
   # Keys live in 1Password, approved once per app per unlock. Needs "SSH agent" on (Developer).
 {{- if eq .chezmoi.os "darwin" }}
