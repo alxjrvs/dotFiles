@@ -10,7 +10,7 @@ cd "$CLAUDE_PROJECT_DIR"
 export GOBIN="$HOME/.local/bin" PATH="$HOME/.local/bin:$PATH"
 pin() { sed -n "s/^$1 = \"\(.*\)\"$/\1/p" mise.toml; }
 # Present at the pinned version: a bump re-installs, rather than keep the binary it replaced.
-has() { "$1" --version 2>&1 | grep -qF "$(pin "$1")"; }
+has() { grep -qF "$(pin "$1")" <<< "$("$1" --version 2>&1)"; }
 
 command -v zsh > /dev/null || { apt-get update -q && apt-get install -y -q zsh; } > /dev/null
 # A week-old mise, the cooldown everything else keeps (the VM is Ubuntu, so GNU date).
