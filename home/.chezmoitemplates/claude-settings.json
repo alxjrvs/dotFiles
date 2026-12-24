@@ -62,6 +62,7 @@
       "Bash(*discordapp.com/api*)",
       "WebFetch(domain:discord.com)",
       "WebFetch(domain:discordapp.com)",
+      "mcp__*desktop-commander*",
       "mcp__discord",
       "mcp__plugin_discord_discord"
     ]
