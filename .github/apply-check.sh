@@ -71,8 +71,8 @@ jq -e '[.. | select(. == null)] | length == 0' "$settings" > /dev/null
 # A file already holding every declared value is not drift, in whatever key order the app wrote.
 jq '{appFirst: true} + .' "$settings" > "$tmp/edited" && cat "$tmp/edited" > "$settings"
 "${cz[@]}" verify --exclude scripts
-# No path hands an agent a value: `op read` stays denied.
-jq -e '.permissions.deny | index("Bash(op read*)")' "$settings" > /dev/null
+# No path hands an agent a value: `op read` and `op inject` stay denied.
+jq -e '.permissions.deny | index("Bash(op read*)") and index("Bash(op inject*)")' "$settings" > /dev/null
 # The agent op shim is retired (docs/adr/0004): no shim, and no hook putting one on PATH.
 [ ! -e "$home/.claude/bin/op" ] || { echo "apply-check: ~/.claude/bin/op is still applied" >&2 && exit 1; }
 jq -e 'has("hooks") | not' "$settings" > /dev/null

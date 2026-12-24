@@ -33,7 +33,11 @@ session reused the same approval.
 Option 2. Every `op` call signs in as the owner through the desktop app. The Mac installs
 `1password-cli@beta`; the shim, the SessionStart hook that put it on PATH and the
 `~/.config/claude-agent/.env` deny go. `op read` stays denied: a value still goes to its consumer
-through `op run` or `op inject`.
+through `op run`.
+
+Amended 2026-12-24: `op inject` is denied too. It prints the resolved values to stdout unless told
+otherwise, which is what the `op read` deny is there to stop, and nothing in the owner's
+repositories calls it.
 
 ### Consequences
 
@@ -52,3 +56,4 @@ through `op run` or `op inject`.
   `1password-cli`.
 - 1Password brings it to Linux, or Memnarch's per-call prompts get in the way.
 - The beta regresses: approvals stop being shared, or it breaks `op run`.
+- A consumer turns up that `op run` cannot serve and `op inject` can: name it, and narrow the deny.
