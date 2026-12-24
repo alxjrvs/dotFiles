@@ -82,6 +82,10 @@ Option 3.
 - A tool that treats a refused `.env` as fatal still fails, and needs the retry.
 - `*.github.com` is broad: anything a sandboxed command can read, it can send there.
 - `~/.local/share/mise` is writable and holds programs on `PATH`.
+- A local MCP server runs outside the sandbox and past the `Bash(...)` and `Read(...)` rules, so one
+  that offers a shell and file access is a way around both. Desktop Commander's tools are denied by
+  name (2026-12-24): plugins enabled on claude.ai sync into terminal sessions, whatever
+  `enabledPlugins` here says.
 - `docker` does not run inside the sandbox, on either machine. A docker command takes the
   unsandboxed retry until a `docker ...` entry in `excludedCommands` is added under reopen rule 1's
   terms: a named command and its error.
