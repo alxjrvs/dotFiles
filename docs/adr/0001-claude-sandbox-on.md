@@ -49,7 +49,9 @@ secrets files, and the auto-mode classifier is the one gate.
 Option 3.
 
 - **Secrets.** Claude Code adds `Read` deny rules to the sandbox's `denyRead`, so the existing
-  rules cover Bash with no second list.
+  rules cover Bash with no second list. A `**/` rule starts at the session's directory, so it
+  misses another project's `.env`; each such rule has a `~/**/` twin (2026-12-24). Not `//**/`: on
+  Linux the sandbox ignores a wildcard before the first directory name.
 - **The retry.** `allowUnsandboxedCommands` keeps its default. In auto mode the classifier judges
   a retry, and `autoMode.environment` tells it a retry has no floor. Under option 2 a command the
   sandbox could not run had no way out, and #547 followed two weeks later. Option 4 prompts, which

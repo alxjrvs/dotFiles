@@ -58,7 +58,8 @@ test "$(jq -r '.env.GIT_CONFIG_COUNT' "$settings")" = \
   "$(jq '[.env | keys[] | select(startswith("GIT_CONFIG_KEY_"))] | length' "$settings")"
 # The sandbox is on, and the Read denies it enforces on Bash are there; turning it off is a
 # decision docs/adr/0001-claude-sandbox-on.md has to be reopened for.
-jq -e '.sandbox.enabled and (.permissions.deny | index("Read(**/.env)"))' \
+# `**/` starts at the session's directory, so `~/**/` is what covers another project's .env.
+jq -e '.sandbox.enabled and (.permissions.deny | index("Read(**/.env)") and index("Read(~/**/.env)"))' \
   "$settings" > /dev/null || { echo "apply-check: the sandbox is off; see docs/adr/0001" >&2 && exit 1; }
 # What the app writes survives an apply, and a declared value is restored.
 jq '. + {appWrote: true} | .enabledPlugins += {"toggled@elsewhere": false} | .autoMemoryEnabled = true' \
