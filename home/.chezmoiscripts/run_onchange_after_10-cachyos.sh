@@ -45,7 +45,7 @@ grep -qs "^$USER:" /etc/subgid || sudo usermod --add-subgids 231072-296607 "$USE
 # A machine set up before this ran the system daemon with $USER in docker; both go. The group
 # leaves at the next login.
 sudo systemctl disable --now docker.service docker.socket
-if id -nG "$USER" | grep -qw docker; then sudo gpasswd -d "$USER" docker; fi
+if grep -qw docker <<< "$(id -nG "$USER")"; then sudo gpasswd -d "$USER" docker; fi
 systemctl --user enable --now docker.socket
 
 # Cowork's VM talks over vhost-vsock, which only kvm members can open: the module at every boot,
@@ -55,7 +55,7 @@ if [ ! -e /etc/modules-load.d/vhost_vsock.conf ]; then
   echo vhost_vsock | sudo tee /etc/modules-load.d/vhost_vsock.conf > /dev/null
 fi
 sudo modprobe vhost_vsock || say "no vhost_vsock in this kernel; Cowork will say what it lacks"
-if ! id -nG "$USER" | grep -qw kvm; then
+if ! grep -qw kvm <<< "$(id -nG "$USER")"; then
   say "adding $USER to kvm, for Cowork"
   sudo usermod -aG kvm "$USER"
 fi

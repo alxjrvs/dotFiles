@@ -46,7 +46,7 @@ chezmoi --source "$base" --config "$tmp/upgrade.toml" --persistent-state "$tmp/u
 comm -23 <(printf '%s\n' "$was") <(printf '%s\n' "$now") |
   while read -r target; do
     path=$target
-    until printf '%s\n' "$removed" | grep -qxF "$path"; do
+    until grep -qxF "$path" <<< "$removed"; do
       [ "$path" != "${path%/*}" ] || { echo "apply-check: ~/$target lost its source; add a remove_ entry" >&2 && exit 1; }
       path=${path%/*}
     done
@@ -100,7 +100,7 @@ fi
   # github.com helper in it, and commits sign.
   gh=/opt/homebrew/bin/gh agent='Group Containers'
   [ "$(uname -s)" = Darwin ] || gh=/usr/bin/gh agent=.1password/agent.sock
-  git config --global --get-all credential.helper | grep -qx ''
+  grep -qx '' < <(git config --global --get-all credential.helper)
   test "$(git config --global --get-all credential.https://github.com.helper | tail -1)" = "!$gh auth git-credential"
   test "$(git config --global --get commit.gpgSign)" = true
   grep -qF "$agent" "$home/.ssh/config"
@@ -130,7 +130,11 @@ fi
 # check never runs on: each takes its own scripts and files, and no other's.
 mac='{"os": "darwin", "osRelease": {"id": ""}}' cachyos='{"os": "linux", "osRelease": {"id": "cachyos"}}'
 targets() { "${cz[@]}" managed --include scripts,files --override-data "{\"chezmoi\": $1}"; }
-takes() { targets "$1" | grep -qE "$2" || { echo "apply-check: $1 lacks $2" >&2 && exit 1; }; }
+takes() {
+  local t
+  t=$(targets "$1")
+  grep -qE "$2" <<< "$t" || { echo "apply-check: $1 lacks $2" >&2 && exit 1; }
+}
 lacks() { ! targets "$1" | grep -E "$2" || { echo "apply-check: $1 takes the above" >&2 && exit 1; }; }
 takes "$mac" '^\.chezmoiscripts/45-brew\.sh$'
 takes "$mac" '^Library/LaunchAgents/local\.dotfiles\.upkeep\.plist$'
